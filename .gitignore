@@ -1,0 +1,31 @@
+# 输出文件
+output/
+*.mp4
+*.wav
+*.mp3
+
+# 工作目录
+workspace/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+dist/
+build/
+
+# 虚拟环境
+venv/
+.venv/
+
+# IDE
+.vscode/
+.idea/
+
+# 系统
+.DS_Store
+Thumbs.db
+
+# 配置文件中的敏感信息备份
+config.yaml.bak

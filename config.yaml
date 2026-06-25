@@ -1,0 +1,62 @@
+# ============================================================
+# Video Dubbing Pipeline — 统一配置文件
+# 所有参数集中管理，修改此处即可全局生效
+# ============================================================
+
+# ---- ASR 识别 ----
+asr:
+  model: "large-v3"                # Whisper 模型规模: tiny/base/small/medium/large-v2/large-v3
+  device: "cuda"                   # cuda / cpu
+  compute_type: "float16"          # float16 / int8 / int8_float16
+  batch_size: 16                   # 批量推理大小
+  language: "zh"                   # 识别语言
+  vad_filter: true                 # 启用 VAD 过滤静音段
+
+# ---- LLM 文案优化 ----
+llm:
+  api_base: "https://api.openai.com/v1"   # API 地址（兼容 OpenAI 格式）
+  api_key: "your-api-key-here"             # API Key
+  model: "gpt-4o"                          # 模型名称
+  temperature: 0.3                          # 低温度保证输出稳定
+  max_retries: 3                            # 字数不达标时最多重试次数
+
+# ---- TTS 语音合成 ----
+tts:
+  engine: "chattts"               # chattts
+  chars_per_second: 4.2           # [关键参数] 标定后的基准语速（字/秒）
+  seed: 42                        # 固定随机种子，保证每次输出一致
+  temperature: 0.0001             # 推理温度，近0减少韵律随机性
+  top_P: 0.7
+  top_K: 20
+  sr: 24000                       # 采样率
+
+# ---- 字数约束 ----
+text_budget:
+  tolerance_pct: 0.05             # 允许字数偏离目标的比例（±5%）
+
+# ---- 时长校验 ----
+duration_check:
+  max_overrun_seconds: 0.12       # 允许最大超出时长（秒），超出则判定不合格
+
+# ---- 视频合并 ----
+merger:
+  audio_codec: "aac"
+  audio_bitrate: "192k"
+
+# ---- 路径 ----
+paths:
+  output_dir: "output"
+  workspace_dir: "workspace"       # 临时文件存放
+
+# ---- 语速标定测试文案 ----
+calibration_samples:
+  - "我们先打开照片，然后选择证件照功能"
+  - "这里需要注意分辨率的设置，建议选择三百DPI"
+  - "点击右上角的导出按钮，选择PNG格式保存"
+  - "接下来调整一下亮度和对比度，让画面更清晰"
+  - "这个步骤完成之后，我们就可以进行下一步操作了"
+  - "在工具栏中找到裁剪工具，框选需要的区域"
+  - "设置好参数之后点击确认，等待几秒钟就可以看到效果"
+  - "如果遇到报错，可以检查一下网络连接是否正常"
+  - "最后别忘了保存你的项目文件，避免数据丢失"
+  - "这个方法适用于大多数场景，你可以根据实际情况灵活调整"
